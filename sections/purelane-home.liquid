@@ -1520,6 +1520,65 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
 })();
 </script>
 
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.card .btn-sm');
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var productTitle = button.closest('.card').querySelector('h4').textContent.trim();
+
+      fetch('/products.json?limit=250')
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          var product = data.products.find(function (p) {
+            return p.title.toLowerCase() === productTitle.toLowerCase();
+          });
+
+          if (!product) {
+            alert('Product not found in Shopify: ' + productTitle);
+            return;
+          }
+
+          var variant = product.variants.find(function (v) {
+            return v.available;
+          });
+
+          if (!variant) {
+            alert('Product is unavailable.');
+            return;
+          }
+
+          return fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              items: [
+                {
+                  id: variant.id,
+                  quantity: 1
+                }
+              ]
+            })
+          });
+        })
+        .then(function (response) {
+          if (response && response.ok) {
+            window.location.href = '/cart';
+          }
+        })
+        .catch(function (error) {
+          console.error('Add to cart failed:', error);
+        });
+    });
+  });
+})();
+</script>
+
 {% schema %}
 {
   "name": "Purelane Homepage",
