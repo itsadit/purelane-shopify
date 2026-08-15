@@ -2,6 +2,13 @@
 Purelane assignment homepage, converted from the supplied HTML.
 {% endcomment %}
 
+{%- comment -%}
+Dynamic Shopify product references. Product data comes from Shopify while the
+reference HTML continues to control the visual design and merchandising copy.
+{%- endcomment -%}
+{% assign shop_products = collections['purelane-products'].products %}
+{% assign rotator_handles = 'kitchen-cleaner-foaming,tap-cleaner-limescale-remover,laundry-detergent,toilet-cleaner,floor-cleaner,dishwash-gel' | split: ',' %}
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -184,11 +191,127 @@ header.up{top:10px}
 .nav a:hover{color:var(--surface)}
 .nav a:hover::after{right:0}
 .navtools{display:flex;align-items:center;gap:4px;margin-left:auto}
-.ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--paper-2);transition:.3s;position:relative}
+.ico{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--paper-2);
+  transition:.3s;
+  position:relative;
+  z-index:100;
+  pointer-events:auto;
+}
+
 .ico:hover{background:rgba(236,230,247,.14);color:var(--surface)}
 .ico svg{width:18px;height:18px}
 .dot{position:absolute;top:5px;right:5px;min-width:16px;height:16px;border-radius:999px;background:var(--accent-2);color:#08211a;font-size:9.5px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .burger{display:grid}
+.mobile-menu {
+  display: none;
+}
+
+@media(max-width:1023px) {
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .mobile-menu.on {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .48);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  .mobile-menu.on .mobile-menu-backdrop {
+    opacity: 1;
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(82vw, 340px);
+    height: 100%;
+    padding: 24px 22px;
+    background: #171334;
+    border-left: 1px solid rgba(236,230,247,.14);
+    box-shadow: -20px 0 60px rgba(0,0,0,.35);
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    overflow-y: auto;
+  }
+
+  .mobile-menu.on .mobile-menu-panel {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(236,230,247,.14);
+  }
+
+  .mobile-menu-head strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--surface);
+    text-transform: uppercase;
+  }
+
+  .mobile-menu-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(236,230,247,.18);
+    background: rgba(236,230,247,.08);
+    color: var(--surface);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    padding-top: 18px;
+  }
+
+  .mobile-menu-links a {
+    padding: 14px 0;
+    color: var(--paper-2);
+    font-size: 15px;
+    border-bottom: 1px solid rgba(236,230,247,.08);
+  }
+
+  .mobile-menu-links a:hover {
+    color: var(--surface);
+  }
+
+  .mobile-menu-rule {
+    height: 1px;
+    margin: 14px 0;
+    background: rgba(236,230,247,.18);
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+}
 @media(max-width:600px){
   .ico.hide-s{display:none}
   .brand .mark{width:34px;height:34px}
@@ -404,6 +527,11 @@ main{position:relative;z-index:2}
 .card .shot{height:150px;border-radius:14px;margin-bottom:14px;display:grid;place-items:center;position:relative;overflow:hidden;
   background:linear-gradient(160deg,rgba(236,230,247,.12),rgba(75,58,143,.2));border:1px solid rgba(236,230,247,.14)}
 .card .shot svg{height:122px;width:auto}
+.card .shopify-product-art{width:108px;height:126px;background-size:contain;background-position:center;background-repeat:no-repeat}
+.card .shopify-product-photo{display:block;width:108px;height:126px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(1,24,22,.5))}
+.cat .ph .shopify-product-photo{width:160px;height:176px}
+.rangerow .shopify-range-art{display:block;width:105px;height:132px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 12px 18px rgba(1,24,22,.5))}
+@media(max-width:760px){.rangerow .shopify-range-art{width:78px;height:110px}}
 .card .pill{position:absolute;top:9px;left:9px;font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
   padding:4px 9px;border-radius:999px;background:rgba(23,16,43,.6);border:1px solid rgba(240,160,60,.32);color:var(--accent)}
 .card h4{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--surface);line-height:1.2;margin-bottom:7px}
@@ -726,13 +854,59 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
       <a href="#bundles">Bundles</a>
     </nav>
     <div class="navtools">
-      <button class="ico hide-s" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button class="ico hide-s" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></button>
-      <button class="ico" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2l2.2 10.4a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.3L20.5 9H6.4"/><circle cx="10" cy="20.5" r="1.1"/><circle cx="17.5" cy="20.5" r="1.1"/></svg><span class="dot">0</span></button>
-      <button class="ico burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  <button class="ico hide-s" id="searchButton" type="button" aria-label="Search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m20 20-3.5-3.5"/>
+  </svg>
+</button>
+      <button class="ico hide-s" id="accountButton" type="button" aria-label="Account">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="12" cy="8" r="3.6"/>
+    <path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/>
+  </svg>
+</button>
+      <button class="ico" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2l2.2 10.4a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.3L20.5 9H6.4"/><circle cx="10" cy="20.5" r="1.1"/><circle cx="17.5" cy="20.5" r="1.1"/></svg><span class="dot">0</span>
+      </button>
+      <button class="ico burger" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+
+  <aside class="mobile-menu-panel" aria-label="Mobile navigation">
+    <div class="mobile-menu-head">
+      <strong>Purelane</strong>
+
+      <button
+        type="button"
+        class="mobile-menu-close"
+        id="mobileMenuClose"
+        aria-label="Close menu"
+      >
+        ×
+      </button>
+    </div>
+
+    <nav class="mobile-menu-links">
+      <a href="#top">Home</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#how">How it works</a>
+      <a href="#shop">Shop</a>
+      <a href="#bundles">Bundles</a>
+
+      <div class="mobile-menu-rule"></div>
+
+      <a href="/search">Search</a>
+      <a href="/account">Account</a>
+      <a href="/cart">Cart</a>
+    </nav>
+  </aside>
+</div>
 
 <nav class="rail" aria-label="Section progress">
   <a href="#top" class="on" aria-label="Hero"></a>
@@ -796,7 +970,8 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
       </div>
     </div>
 
-    <div class="hero-prod" id="heroProd"><div class="hstage" id="hstage"><div class="hslide hs1 on" data-n="1"><span class="hp p-kbtl a d1" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span><div class="glass-2 ptag"><span class="lbl">Single bottle</span><span class="val"><strong>&#8377;200</strong><s>&#8377;299</s></span><span class="cut">33% off</span></div></div><div class="hslide hs2" data-n="2"><span class="hp p-tbtl a d1" role="img" aria-label="Purelane tap cleaner and limescale remover spray bottle"></span><span class="hp p-kbtl b d2" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span><div class="glass-2 ptag"><span class="lbl">Any 2 products</span><span class="val"><strong>&#8377;349</strong><s>&#8377;598</s></span><span class="cut">Save &#8377;249</span></div></div><div class="hslide hs3" data-n="3"><span class="hp p-tbtl a d1" role="img" aria-label="Purelane tap cleaner and limescale remover spray bottle"></span><span class="hp p-mbtl b d2" role="img" aria-label="Purelane copper, bronze and brass cleaner pump bottle"></span><span class="hp p-kbtl c d3" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span><div class="glass-2 ptag"><span class="lbl">Any 3 products</span><span class="val"><strong>&#8377;499</strong><s>&#8377;897</s></span><span class="cut">Save &#8377;398</span></div></div></div><div class="hdots" id="hdots"><button type="button" class="on" aria-label="Show 1 product"></button><button type="button" class="" aria-label="Show 2 products"></button><button type="button" class="" aria-label="Show 3 products"></button></div></div>
+    <div class="hero-prod" id="heroProd"><div class="hstage" id="hstage"><div class="hslide hs1 on" data-n="1"><span class="hp p-kbtl a d1" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span><div class="glass-2 ptag">
+    <span class="lbl">Single bottle</span><span class="val"><strong>&#8377;200</strong><s>&#8377;299</s></span><span class="cut">33% off</span></div></div><div class="hslide hs2" data-n="2"><span class="hp p-tbtl a d1" role="img" aria-label="Purelane tap cleaner and limescale remover spray bottle"></span><span class="hp p-kbtl b d2" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span><div class="glass-2 ptag"><span class="lbl">Any 2 products</span><span class="val"><strong>&#8377;349</strong><s>&#8377;598</s></span><span class="cut">Save &#8377;249</span></div></div><div class="hslide hs3" data-n="3"><span class="hp p-tbtl a d1" role="img" aria-label="Purelane tap cleaner and limescale remover spray bottle"></span><span class="hp p-mbtl b d2" role="img" aria-label="Purelane copper, bronze and brass cleaner pump bottle"></span><span class="hp p-kbtl c d3" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span><div class="glass-2 ptag"><span class="lbl">Any 3 products</span><span class="val"><strong>&#8377;499</strong><s>&#8377;897</s></span><span class="cut">Save &#8377;398</span></div></div></div><div class="hdots" id="hdots"><button type="button" class="on" aria-label="Show 1 product"></button><button type="button" class="" aria-label="Show 2 products"></button><button type="button" class="" aria-label="Show 3 products"></button></div></div>
 
   </div>
 </section>
@@ -952,9 +1127,42 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
           </a>
         </div>
-        <div class="glass-2 rot" id="rot" aria-hidden="true"><div class="frame"><span class="pimg p-kitchen on" role="img" aria-label="Purelane foaming kitchen cleaner" data-name="Kitchen cleaner" data-note="Foam lifts grease, no scrubbing"></span><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover" data-name="Tap &amp; limescale" data-note="Melts hard water stains"></span><span class="pimg p-laundry" role="img" aria-label="Purelane non-toxic laundry detergent" data-name="Laundry detergent" data-note="Tough on odour, soft on fabric"></span><span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner" data-name="Toilet cleaner" data-note="Kills 99.9% of germs"></span><span class="pimg p-floor" role="img" aria-label="Purelane natural herbal floor cleaner" data-name="Floor cleaner" data-note="Neem powered, pet safe"></span><span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel" data-name="Dishwash gel" data-note="Cuts grease, kind to hands"></span></div><div class="cap"><b>Kitchen cleaner</b><span>Foam lifts grease, no scrubbing</span></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="glass-2 stats proof-stats" style="grid-column:1/-1">
+        <div class="glass-2 rot" id="rot" aria-hidden="true">
+          <div class="frame">
+            {% for handle in rotator_handles %}
+              {% assign product = all_products[handle] %}
+              {% if product != blank %}
+                {% assign fallback_class = 'p-kitchen' %}
+                {% case product.handle %}
+                  {% when 'tap-cleaner-limescale-remover' %}{% assign fallback_class = 'p-tap' %}
+                  {% when 'kitchen-cleaner-foaming' %}{% assign fallback_class = 'p-kitchen' %}
+                  {% when 'laundry-detergent' %}{% assign fallback_class = 'p-laundry' %}
+                  {% when 'toilet-cleaner' %}{% assign fallback_class = 'p-toilet' %}
+                  {% when 'floor-cleaner' %}{% assign fallback_class = 'p-floor' %}
+                  {% when 'dishwash-gel' %}{% assign fallback_class = 'p-dish' %}
+                {% endcase %}
+                {% assign note = 'Shop the product' %}
+                {% case product.handle %}
+                  {% when 'kitchen-cleaner-foaming' %}{% assign note = 'Foam lifts grease, no scrubbing' %}
+                  {% when 'tap-cleaner-limescale-remover' %}{% assign note = 'Melts hard water stains' %}
+                  {% when 'laundry-detergent' %}{% assign note = 'Tough on odour, soft on fabric' %}
+                  {% when 'toilet-cleaner' %}{% assign note = 'Deep clean for the bathroom' %}
+                  {% when 'floor-cleaner' %}{% assign note = 'Neem powered, pet safe' %}
+                  {% when 'dishwash-gel' %}{% assign note = 'Cuts grease, kind to hands' %}
+                {% endcase %}
+                <span class="pimg {{ fallback_class }}{% if forloop.first %} on{% endif %}" role="img" aria-label="{{ product.title | escape }}" data-name="{{ product.title | escape }}" data-note="{{ note }}"{% if product.featured_image %} style="background-image:url('{{ product.featured_image | image_url: width: 500 }}')"{% endif %}></span>
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% assign first_rot = all_products[rotator_handles.first] %}
+          <div class="cap"><b>{{ first_rot.title | default: 'Kitchen cleaner' }}</b><span>Foam lifts grease, no scrubbing</span></div>
+          <div class="dots">
+            {% for handle in rotator_handles %}
+              {% assign product = all_products[handle] %}
+              {% if product != blank %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endif %}
+            {% endfor %}
+          </div>
+        </div><div class="glass-2 stats proof-stats" style="grid-column:1/-1">
           <div class="stat">
             <div class="ring">99.9%</div>
             <h5>Germ kill</h5>
@@ -991,8 +1199,225 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
       <div class="rule"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg><i></i></div>
       <p class="lede" style="margin:14px auto 0">Swipe through the boxes people order most. Each one is already priced below buying the same products on their own.</p>
     </div>
-    <div class="comborail rv"><article class="glass combo"><div class="tray"><span class="save">You save &#8377;398</span><span class="flag">Most popular</span><div class="stack"><span class="it"><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span><span>Cuts grease instantly</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel"></span><span>Squeaky clean dishes</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span><span>Melts hard water stains</span></span></div></div><div class="body"><h3>Kitchen essentials</h3><div class="cnt">3 products</div><p class="inc">Includes: Foaming Kitchen Cleaner, Dishwash Gel &amp; Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.</p><div class="prow"><strong>&#8377;499</strong><s>&#8377;897</s><em>Save &#8377;398</em></div><div class="fine">Inclusive of all taxes &middot; COD available</div><a class="btn btn-ghost" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a></div></article><article class="glass combo"><div class="tray"><span class="save">You save &#8377;448</span><div class="stack"><span class="it"><span class="pimg p-laundry" role="img" aria-label="Purelane non-toxic laundry detergent"></span><span>Removes tough stains &amp; odour</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg></span><span>Softens &amp; freshens every wash</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-wm" role="img" aria-label="Purelane washing machine cleaner and descaler tablets"></span><span>Deep-cleans your machine</span></span></div></div><div class="body"><h3>Laundry care bundle</h3><div class="cnt">3 products</div><p class="inc">Includes: Laundry Detergent, Fabric Conditioner &amp; Machine Cleaner Powder. Softer, fresher wash, all in one box.</p><div class="prow"><strong>&#8377;499</strong><s>&#8377;947</s><em>Save &#8377;448</em></div><div class="fine">Inclusive of all taxes &middot; COD available</div><a class="btn btn-ghost" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a></div></article><article class="glass combo hero-combo"><div class="tray"><span class="save">Biggest saving</span><span class="flag">Best value</span><div class="stack"><span class="it"><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span><span>Cuts grease instantly</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-floor" role="img" aria-label="Purelane natural herbal floor cleaner"></span><span>Kills 99.9% germs</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-handwash" role="img" aria-label="Purelane gentle hydrating liquid handwash"></span><span>Gentle hydration for hands</span></span></div></div><div class="body"><h3>Complete home bundle</h3><div class="cnt">5 products</div><p class="inc">Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner &amp; Handwash. Our biggest saving box.</p><div class="prow"><strong>&#8377;799</strong><s>&#8377;1,495</s><em>Save &#8377;696</em></div><div class="fine">Inclusive of all taxes &middot; COD available</div><a class="btn btn-primary" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a></div></article><article class="glass combo"><div class="tray"><span class="save">You save &#8377;398</span><div class="stack"><span class="it"><span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span><span>Kills 99.9% germs</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span><span>Melts hard water stains</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-eraser" role="img" aria-label="Purelane magic eraser"></span><span>Scrubs away soap scum</span></span></div></div><div class="body"><h3>Bathroom deep clean</h3><div class="cnt">3 products</div><p class="inc">Includes: Toilet Cleaner, Tap Cleaner &amp; Magic Eraser. A complete bathroom refresh in one box.</p><div class="prow"><strong>&#8377;499</strong><s>&#8377;897</s><em>Save &#8377;398</em></div><div class="fine">Inclusive of all taxes &middot; COD available</div><a class="btn btn-ghost" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a></div></article><article class="glass combo"><div class="tray"><span class="save">You save &#8377;249</span><div class="stack"><span class="it"><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span><span>Melts hard water stains</span></span><span class="plus" aria-hidden="true">+</span><span class="it"><span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span><span>Fights limescale in the bowl</span></span></div></div><div class="body"><h3>Hard water solution kit</h3><div class="cnt">2 products</div><p class="inc">Includes: Tap Cleaner &amp; Toilet Cleaner. A quick, focused fix for hard water stains across the home.</p><div class="prow"><strong>&#8377;349</strong><s>&#8377;598</s><em>Save &#8377;249</em></div><div class="fine">Inclusive of all taxes &middot; COD available</div><a class="btn btn-ghost" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a></div></article></div>
-    <div class="swipecue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>Swipe for more combos</div>
+
+    <div class="comborail rv">
+
+      <!-- KITCHEN ESSENTIALS -->
+      <article class="glass combo">
+        <div class="tray">
+          <span class="save">You save &#8377;398</span>
+          <span class="flag">Most popular</span>
+          <div class="stack">
+            <span class="it">
+              <span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span>
+              <span>Cuts grease instantly</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel"></span>
+              <span>Squeaky clean dishes</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span>
+              <span>Melts hard water stains</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="body">
+          <h3>Kitchen essentials</h3>
+          <div class="cnt">3 products</div>
+          <p class="inc">Includes: Foaming Kitchen Cleaner, Dishwash Gel &amp; Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.</p>
+          <div class="prow"><strong>&#8377;499</strong><s>&#8377;897</s><em>Save &#8377;398</em></div>
+          <div class="fine">Inclusive of all taxes &middot; COD available</div>
+
+          <a class="btn btn-ghost bundle-btn"
+             href="#bundles"
+             data-products="kitchen-cleaner-foaming,dishwash-gel,tap-cleaner-limescale-remover"
+             data-discount="KITCHEN499">
+            Shop bundle
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13m-5-6 6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- LAUNDRY CARE -->
+      <article class="glass combo">
+        <div class="tray">
+          <span class="save">You save &#8377;448</span>
+          <div class="stack">
+            <span class="it">
+              <span class="pimg p-laundry" role="img" aria-label="Purelane non-toxic laundry detergent"></span>
+              <span>Removes tough stains &amp; odour</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="tile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+                  <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+                </svg>
+              </span>
+              <span>Softens &amp; freshens every wash</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-wm" role="img" aria-label="Purelane washing machine cleaner and descaler tablets"></span>
+              <span>Deep-cleans your machine</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="body">
+          <h3>Laundry care bundle</h3>
+          <div class="cnt">3 products</div>
+          <p class="inc">Includes: Laundry Detergent, Fabric Conditioner &amp; Machine Cleaner Powder. Softer, fresher wash, all in one box.</p>
+          <div class="prow"><strong>&#8377;499</strong><s>&#8377;947</s><em>Save &#8377;448</em></div>
+          <div class="fine">Inclusive of all taxes &middot; COD available</div>
+
+          <a class="btn btn-ghost bundle-btn"
+             href="#bundles"
+             data-products="laundry-detergent,fabric-conditioner,machine-cleaner-powder"
+             data-discount="LAUNDRY499">
+            Shop bundle
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13m-5-6 6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- COMPLETE HOME -->
+      <article class="glass combo hero-combo">
+        <div class="tray">
+          <span class="save">Biggest saving</span>
+          <span class="flag">Best value</span>
+          <div class="stack">
+            <span class="it">
+              <span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span>
+              <span>Cuts grease instantly</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-floor" role="img" aria-label="Purelane natural herbal floor cleaner"></span>
+              <span>Kills 99.9% germs</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-handwash" role="img" aria-label="Purelane gentle hydrating liquid handwash"></span>
+              <span>Gentle hydration for hands</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="body">
+          <h3>Complete home bundle</h3>
+          <div class="cnt">5 products</div>
+          <p class="inc">Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner &amp; Handwash. Our biggest saving box.</p>
+          <div class="prow"><strong>&#8377;799</strong><s>&#8377;1,495</s><em>Save &#8377;696</em></div>
+          <div class="fine">Inclusive of all taxes &middot; COD available</div>
+
+          <a class="btn btn-primary bundle-btn"
+   href="#bundles"
+   data-products="kitchen-cleaner-foaming,laundry-detergent,floor-cleaner,toilet-cleaner,handwash"
+   data-discount="HOME799">
+  Shop bundle
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h13m-5-6 6 6-6 6"/>
+  </svg>
+</a>
+        </div>
+      </article>
+
+      <!-- BATHROOM -->
+      <article class="glass combo">
+        <div class="tray">
+          <span class="save">You save &#8377;398</span>
+          <div class="stack">
+            <span class="it">
+              <span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span>
+              <span>Kills 99.9% germs</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span>
+              <span>Melts hard water stains</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-eraser" role="img" aria-label="Purelane magic eraser"></span>
+              <span>Scrubs away soap scum</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="body">
+          <h3>Bathroom deep clean</h3>
+          <div class="cnt">3 products</div>
+          <p class="inc">Includes: Toilet Cleaner, Tap Cleaner &amp; Magic Eraser. A complete bathroom refresh in one box.</p>
+          <div class="prow"><strong>&#8377;499</strong><s>&#8377;897</s><em>Save &#8377;398</em></div>
+          <div class="fine">Inclusive of all taxes &middot; COD available</div>
+
+          <a class="btn btn-ghost bundle-btn"
+   href="#bundles"
+   data-products="toilet-cleaner,tap-cleaner-limescale-remover,magic-eraser"
+   data-discount="BATHROOM499">
+  Shop bundle
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h13m-5-6 6 6-6 6"/>
+  </svg>
+</a>
+        </div>
+      </article>
+
+      <!-- HARD WATER -->
+      <article class="glass combo">
+        <div class="tray">
+          <span class="save">You save &#8377;249</span>
+          <div class="stack">
+            <span class="it">
+              <span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span>
+              <span>Melts hard water stains</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="it">
+              <span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span>
+              <span>Fights limescale in the bowl</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="body">
+          <h3>Hard water solution kit</h3>
+          <div class="cnt">2 products</div>
+          <p class="inc">Includes: Tap Cleaner &amp; Toilet Cleaner. A quick, focused fix for hard water stains across the home.</p>
+          <div class="prow"><strong>&#8377;349</strong><s>&#8377;598</s><em>Save &#8377;249</em></div>
+          <div class="fine">Inclusive of all taxes &middot; COD available</div>
+
+          <a class="btn btn-ghost bundle-btn"
+   href="#bundles"
+   data-products="tap-cleaner-limescale-remover,toilet-cleaner"
+   data-discount="HARDWATER349">
+  Shop bundle
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h13m-5-6 6 6-6 6"/>
+  </svg>
+</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="swipecue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h13m-5-6 6 6-6 6"/>
+      </svg>
+      Swipe for more combos
+    </div>
+
     <p class="railnote">Tapping &quot;Shop bundle&quot; opens the bundle picker with these products already added. You can still swap anything before you pay.</p>
   </div>
 </section>
@@ -1017,7 +1442,7 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Pick any two products</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Free shipping across India</li>
         </ul>
-        <a class="btn btn-ghost" href="#shop">Build this box</a>
+        <a class="btn btn-ghost" href="#bundles">Build this box</a>
       </article>
       <article class="glass tier best rv rv-d2">
         <span class="tag">Most popular</span><div class="tierpix" aria-hidden="true"><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span><span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel"></span></div>
@@ -1029,7 +1454,7 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Covers kitchen and laundry</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Free shipping across India</li>
         </ul>
-        <a class="btn btn-primary" href="#shop">Build this box
+        <a class="btn btn-primary" href="#bundles"Build this box
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
         </a>
       </article>
@@ -1043,7 +1468,7 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Every room in one order</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Free shipping across India</li>
         </ul>
-        <a class="btn btn-ghost" href="#shop">Build this box</a>
+        <a class="btn btn-ghost" href="#bundles">Build this box</a>
       </article>
     </div>
   </div>
@@ -1061,177 +1486,47 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
         <i></i>
       </div>
     </div>
-    <div class="shelf"><article class="glass card rv">
-        <div class="shot"><span class="pill">Best seller</span><span class="pimg p-tap" role="img" aria-label="Tap cleaner and limescale remover spray with carton"></span></div>
-        <h4>Tap cleaner &amp; limescale remover</h4>
-        <div class="rate"><b>★ 4.8</b> · 237 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv rv-d1">
-        <div class="shot"><span class="pill">Best seller</span><span class="pimg p-kitchen" role="img" aria-label="Foaming kitchen cleaner spray with carton"></span></div>
-        <h4>Kitchen cleaner, foaming</h4>
-        <div class="rate"><b>★ 4.8</b> · 254 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv rv-d2">
-        <div class="shot"><span class="pill">Top rated</span><span class="pimg p-metal" role="img" aria-label="Copper, bronze and brass cleaner pump bottle with carton"></span></div>
-        <h4>Copper, bronze &amp; brass cleaner</h4>
-        <div class="rate"><b>★ 4.8</b> · 231 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv rv-d3">
-        <div class="shot"><span class="pill">New</span><span class="pimg p-wm" role="img" aria-label="Washing machine cleaner and descaler tablets carton"></span></div>
-        <h4>Washing machine cleaner &amp; descaler</h4>
-        <div class="rate"><b>★ 4.8</b> · 183 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv">
-        <div class="shot"><span class="pill">Best seller</span><svg viewBox="0 0 130 200" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="gTAPb" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".38"/>
-<stop offset=".5" stop-color="#dff3e4" stop-opacity=".10"/><stop offset=".82" stop-color="#ffffff" stop-opacity=".22"/>
-<stop offset="1" stop-color="#9fc7b4" stop-opacity=".32"/></linearGradient>
-<linearGradient id="gTAPl" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#04756e"/><stop offset=".55" stop-color="#4b3a8f"/><stop offset="1" stop-color="#013f3d"/></linearGradient>
-<linearGradient id="gTAPc" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#8fa89b"/><stop offset=".22" stop-color="#eef6ef"/><stop offset="1" stop-color="#7d938c"/></linearGradient>
-</defs>
-<ellipse cx="65" cy="190" rx="40" ry="7" fill="#01201c" opacity=".5"/>
-<path d="M40 60V48c0-7 5-12 12-12h13c8 0 13 6 13 13v11Z" fill="url(#gTAPc)"/>
-<path d="M65 37c11-1 19 3 25 10 3 4 2 9-2 10l-20 3Z" fill="#cfdcd2"/>
-<path d="M14 44h27v9H19c-4 0-6-2-6-4s1-5 1-5Z" fill="#cfdcd2"/>
-<path d="M44 52c-7 3-11 9-10 16 1 6 5 10 12 10v-6c-4 0-6-2-6-5s2-6 5-7Z" fill="#cfdcd2"/>
-<rect x="38" y="56" width="42" height="7" rx="3" fill="#a8bdb2"/>
-<rect x="41" y="62" width="36" height="16" rx="4" fill="url(#gTAPc)"/>
-<path d="M28 96c0-11 6-18 15-24v-8h33v8c9 6 15 13 15 24v62c0 12-8 20-21 20H49c-13 0-21-8-21-20Z" fill="url(#gTAPb)" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
-<rect x="31" y="112" width="66" height="60" rx="6" fill="url(#gTAPl)"/>
-<rect x="31" y="112" width="66" height="60" rx="6" fill="none" stroke="rgba(236,230,247,.26)" stroke-width="1"/>
-<g transform="translate(58 120) scale(.5)" fill="none" stroke="#f0a03c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></g>
-<text x="64" y="140" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.6" font-weight="800" letter-spacing=".7" fill="#faf7fd">PURELANE</text>
-<line x1="42" y1="146" x2="86" y2="146" stroke="#f0a03c" stroke-width=".9" opacity=".85"/>
-<text x="64" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">TAP CLEANER</text>
-<text x="64" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">LIMESCALE</text>
-<text x="64" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" letter-spacing=".9" fill="rgba(236,230,247,.7)">500 ML</text>
-<rect x="36" y="98" width="6" height="72" rx="3" fill="#ffffff" opacity=".3"/>
-<rect x="86" y="102" width="4" height="64" rx="2" fill="#ffffff" opacity=".18"/>
-</svg></div>
-        <h4>Tap cleaner &amp; limescale remover</h4>
-        <div class="rate"><b>★ 4.8</b> · 237 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv rv-d1">
-        <div class="shot"><span class="pill">Best seller</span><svg viewBox="0 0 130 200" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="gKITb" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".38"/>
-<stop offset=".5" stop-color="#dff3e4" stop-opacity=".10"/><stop offset=".82" stop-color="#ffffff" stop-opacity=".22"/>
-<stop offset="1" stop-color="#9fc7b4" stop-opacity=".32"/></linearGradient>
-<linearGradient id="gKITl" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#04756e"/><stop offset=".55" stop-color="#4b3a8f"/><stop offset="1" stop-color="#013f3d"/></linearGradient>
-<linearGradient id="gKITc" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#8fa89b"/><stop offset=".22" stop-color="#eef6ef"/><stop offset="1" stop-color="#7d938c"/></linearGradient>
-</defs>
-<ellipse cx="65" cy="190" rx="40" ry="7" fill="#01201c" opacity=".5"/>
-<path d="M40 60V48c0-7 5-12 12-12h13c8 0 13 6 13 13v11Z" fill="url(#gKITc)"/>
-<path d="M65 37c11-1 19 3 25 10 3 4 2 9-2 10l-20 3Z" fill="#cfdcd2"/>
-<path d="M14 44h27v9H19c-4 0-6-2-6-4s1-5 1-5Z" fill="#cfdcd2"/>
-<path d="M44 52c-7 3-11 9-10 16 1 6 5 10 12 10v-6c-4 0-6-2-6-5s2-6 5-7Z" fill="#cfdcd2"/>
-<rect x="38" y="56" width="42" height="7" rx="3" fill="#a8bdb2"/>
-<rect x="41" y="62" width="36" height="16" rx="4" fill="url(#gKITc)"/>
-<path d="M28 96c0-11 6-18 15-24v-8h33v8c9 6 15 13 15 24v62c0 12-8 20-21 20H49c-13 0-21-8-21-20Z" fill="url(#gKITb)" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
-<rect x="31" y="112" width="66" height="60" rx="6" fill="url(#gKITl)"/>
-<rect x="31" y="112" width="66" height="60" rx="6" fill="none" stroke="rgba(236,230,247,.26)" stroke-width="1"/>
-<g transform="translate(58 120) scale(.5)" fill="none" stroke="#f0a03c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></g>
-<text x="64" y="140" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.6" font-weight="800" letter-spacing=".7" fill="#faf7fd">PURELANE</text>
-<line x1="42" y1="146" x2="86" y2="146" stroke="#f0a03c" stroke-width=".9" opacity=".85"/>
-<text x="64" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">KITCHEN</text>
-<text x="64" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">CLEANER</text>
-<text x="64" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" letter-spacing=".9" fill="rgba(236,230,247,.7)">500 ML</text>
-<rect x="36" y="98" width="6" height="72" rx="3" fill="#ffffff" opacity=".3"/>
-<rect x="86" y="102" width="4" height="64" rx="2" fill="#ffffff" opacity=".18"/>
-</svg></div>
-        <h4>Kitchen cleaner, foaming</h4>
-        <div class="rate"><b>★ 4.8</b> · 254 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv rv-d2">
-        <div class="shot"><span class="pill">Top rated</span><svg viewBox="0 0 130 200" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="gCOPb" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".38"/>
-<stop offset=".5" stop-color="#dff3e4" stop-opacity=".10"/><stop offset=".82" stop-color="#ffffff" stop-opacity=".22"/>
-<stop offset="1" stop-color="#9fc7b4" stop-opacity=".32"/></linearGradient>
-<linearGradient id="gCOPl" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#04756e"/><stop offset=".55" stop-color="#4b3a8f"/><stop offset="1" stop-color="#013f3d"/></linearGradient>
-<linearGradient id="gCOPc" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#8fa89b"/><stop offset=".22" stop-color="#eef6ef"/><stop offset="1" stop-color="#7d938c"/></linearGradient>
-</defs>
-<ellipse cx="65" cy="190" rx="40" ry="7" fill="#01201c" opacity=".5"/>
-<path d="M40 60V48c0-7 5-12 12-12h13c8 0 13 6 13 13v11Z" fill="url(#gCOPc)"/>
-<path d="M65 37c11-1 19 3 25 10 3 4 2 9-2 10l-20 3Z" fill="#cfdcd2"/>
-<path d="M14 44h27v9H19c-4 0-6-2-6-4s1-5 1-5Z" fill="#cfdcd2"/>
-<path d="M44 52c-7 3-11 9-10 16 1 6 5 10 12 10v-6c-4 0-6-2-6-5s2-6 5-7Z" fill="#cfdcd2"/>
-<rect x="38" y="56" width="42" height="7" rx="3" fill="#a8bdb2"/>
-<rect x="41" y="62" width="36" height="16" rx="4" fill="url(#gCOPc)"/>
-<path d="M28 96c0-11 6-18 15-24v-8h33v8c9 6 15 13 15 24v62c0 12-8 20-21 20H49c-13 0-21-8-21-20Z" fill="url(#gCOPb)" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
-<rect x="31" y="112" width="66" height="60" rx="6" fill="url(#gCOPl)"/>
-<rect x="31" y="112" width="66" height="60" rx="6" fill="none" stroke="rgba(236,230,247,.26)" stroke-width="1"/>
-<g transform="translate(58 120) scale(.5)" fill="none" stroke="#f0a03c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></g>
-<text x="64" y="140" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.6" font-weight="800" letter-spacing=".7" fill="#faf7fd">PURELANE</text>
-<line x1="42" y1="146" x2="86" y2="146" stroke="#f0a03c" stroke-width=".9" opacity=".85"/>
-<text x="64" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">COPPER BRASS</text>
-<text x="64" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">&amp; BRONZE</text>
-<text x="64" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" letter-spacing=".9" fill="rgba(236,230,247,.7)">300 ML</text>
-<rect x="36" y="98" width="6" height="72" rx="3" fill="#ffffff" opacity=".3"/>
-<rect x="86" y="102" width="4" height="64" rx="2" fill="#ffffff" opacity=".18"/>
-</svg></div>
-        <h4>Copper, bronze &amp; brass cleaner</h4>
-        <div class="rate"><b>★ 4.8</b> · 231 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
-      <article class="glass card rv rv-d3">
-        <div class="shot"><span class="pill">New</span><svg viewBox="0 0 130 200" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="tb" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#ffffff" stop-opacity=".12"/><stop offset=".2" stop-color="#ffffff" stop-opacity=".4"/>
-<stop offset=".54" stop-color="#dff3e4" stop-opacity=".10"/><stop offset="1" stop-color="#9fc7b4" stop-opacity=".32"/></linearGradient>
-<linearGradient id="tl" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#04756e"/><stop offset=".55" stop-color="#4b3a8f"/><stop offset="1" stop-color="#013f3d"/></linearGradient>
-<linearGradient id="tc" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#8fa89b"/><stop offset=".24" stop-color="#eef6ef"/><stop offset="1" stop-color="#7d938c"/></linearGradient>
-</defs>
-<ellipse cx="65" cy="190" rx="42" ry="7" fill="#01201c" opacity=".5"/>
-<rect x="30" y="46" width="70" height="20" rx="7" fill="url(#tc)"/>
-<ellipse cx="65" cy="46" rx="35" ry="8" fill="#f2f8f2"/>
-<path d="M28 66h74v100c0 11-8 18-20 18H48c-12 0-20-7-20-18Z" fill="url(#tb)" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
-<rect x="31" y="96" width="68" height="62" rx="6" fill="url(#tl)"/>
-<rect x="31" y="96" width="68" height="62" rx="6" fill="none" stroke="rgba(236,230,247,.26)" stroke-width="1"/>
-<g transform="translate(58 104) scale(.5)" fill="none" stroke="#f0a03c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></g>
-<text x="65" y="124" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.6" font-weight="800" letter-spacing=".7" fill="#faf7fd">PURELANE</text>
-<line x1="43" y1="130" x2="87" y2="130" stroke="#f0a03c" stroke-width=".9" opacity=".85"/>
-<text x="65" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">WASHING MC</text>
-<text x="65" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#ece6f7">DESCALER</text>
-<text x="65" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" letter-spacing=".9" fill="rgba(236,230,247,.7)">8 TABLETS</text>
-<rect x="36" y="76" width="6" height="80" rx="3" fill="#ffffff" opacity=".3"/>
-<rect x="88" y="82" width="4" height="70" rx="2" fill="#ffffff" opacity=".18"/>
-</svg></div>
-        <h4>Washing machine cleaner &amp; descaler</h4>
-        <div class="rate"><b>★ 4.8</b> · 183 reviews</div>
-        <div class="pr"><strong>₹200</strong><s>₹299</s><em>33% off</em></div>
-        <button class="btn btn-ghost btn-sm">Add to cart</button>
-      </article>
+
+    <div class="shelf">
+      {% for product in shop_products limit: 4 %}
+        {% if product != blank %}
+          {% assign fallback_class = 'p-kitchen' %}
+          {% case product.handle %}
+            {% when 'tap-cleaner-limescale-remover' %}{% assign fallback_class = 'p-tap' %}
+            {% when 'kitchen-cleaner-foaming' %}{% assign fallback_class = 'p-kitchen' %}
+            {% when 'copper-bronze-and-brass-cleaner' %}{% assign fallback_class = 'p-metal' %}
+            {% when 'washing-machine-cleaner-and-descaler' %}{% assign fallback_class = 'p-wm' %}
+          {% endcase %}
+          {% assign variant = product.selected_or_first_available_variant %}
+          {% assign discount = 0 %}
+          {% if variant.compare_at_price > variant.price and variant.compare_at_price > 0 %}
+            {% assign discount = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price %}
+          {% endif %}
+          <article class="glass card rv{% unless forloop.first %} rv-d{{ forloop.index0 | at_most: 3 }}{% endunless %}">
+            <div class="shot">
+              {% if forloop.index <= 2 %}<span class="pill">Best seller</span>{% elsif forloop.index == 3 %}<span class="pill">Top rated</span>{% else %}<span class="pill">New</span>{% endif %}
+              {% if product.featured_image %}
+                <img class="shopify-product-photo" src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" loading="lazy">
+              {% else %}
+                <span class="pimg {{ fallback_class }} shopify-product-art" role="img" aria-label="{{ product.title | escape }}"></span>
+              {% endif %}
+            </div>
+            <h4>{{ product.title }}</h4>
+            <div class="rate"><b>★ 4.8</b> · Verified buyers</div>
+            <div class="pr">
+              <strong>{{ variant.price | money }}</strong>
+              {% if variant.compare_at_price > variant.price %}
+                <s>{{ variant.compare_at_price | money }}</s><em>{{ discount }}% off</em>
+              {% endif %}
+            </div>
+            {% if product.available %}
+              <button class="btn btn-ghost btn-sm add-to-cart" type="button" data-variant-id="{{ variant.id }}">Add to cart</button>
+            {% else %}
+              <button class="btn btn-ghost btn-sm" type="button" disabled>Sold out</button>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -1248,7 +1543,30 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
         </div>
         <p class="body-s" style="max-width:34ch;margin-bottom:4px">Floors, taps, kitchen, laundry, bathroom and hands. Fourteen plant-based formulas that replace every harsh bottle under your sink.</p>
       </div>
-      <div class="stripwrap"><div class="rangerow"><span class="pimg p-floor" role="img" aria-label="Purelane natural herbal floor cleaner"></span><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span><span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span><span class="pimg p-laundry" role="img" aria-label="Purelane natural laundry detergent"></span><span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel"></span><span class="pimg p-metal" role="img" aria-label="Purelane copper, bronze and brass cleaner"></span><span class="pimg p-wm" role="img" aria-label="Purelane washing machine cleaner and descaler"></span><span class="pimg p-handwash" role="img" aria-label="Purelane gentle hydrating liquid handwash"></span><span class="pimg p-eraser" role="img" aria-label="Purelane magic eraser"></span></div></div>
+      <div class="stripwrap">
+        <div class="rangerow">
+          {% for product in collections['purelane-products'].products limit: 10 %}
+            {% assign fallback_class = 'p-kitchen' %}
+            {% case product.handle %}
+              {% when 'tap-cleaner-limescale-remover' %}{% assign fallback_class = 'p-tap' %}
+              {% when 'kitchen-cleaner-foaming' %}{% assign fallback_class = 'p-kitchen' %}
+              {% when 'copper-bronze-and-brass-cleaner' %}{% assign fallback_class = 'p-metal' %}
+              {% when 'washing-machine-cleaner-and-descaler' %}{% assign fallback_class = 'p-wm' %}
+              {% when 'dishwash-gel' %}{% assign fallback_class = 'p-dish' %}
+              {% when 'laundry-detergent' %}{% assign fallback_class = 'p-laundry' %}
+              {% when 'floor-cleaner' %}{% assign fallback_class = 'p-floor' %}
+              {% when 'toilet-cleaner' %}{% assign fallback_class = 'p-toilet' %}
+              {% when 'handwash' %}{% assign fallback_class = 'p-handwash' %}
+              {% when 'machine-cleaner-powder' %}{% assign fallback_class = 'p-wm' %}
+            {% endcase %}
+            {% if product.featured_image %}
+              <img class="shopify-range-art" src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title | escape }}" loading="lazy">
+            {% else %}
+              <span class="pimg {{ fallback_class }} shopify-range-art" role="img" aria-label="{{ product.title | escape }}"></span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
       <p class="striphint">Swipe to see the full shelf</p>
     </div>
   </div>
@@ -1275,7 +1593,27 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
       <span class="kicker">Bundle categories</span>
       <h2 class="d2" style="margin-top:12px">Find the right bundle for you</h2>
     </div>
-    <div class="cats"><a class="glass cat rv" href="#combos"><span class="ph"><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span></span><span class="txt"><h4>Kitchen bundle</h4><p>Grease, dishes &amp; more</p></span></a><a class="glass cat rv rv-d1" href="#combos"><span class="ph"><span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span></span><span class="txt"><h4>Bathroom bundle</h4><p>Deep clean &amp; disinfect</p></span></a><a class="glass cat rv rv-d2" href="#combos"><span class="ph"><span class="pimg p-laundry" role="img" aria-label="Purelane non-toxic laundry detergent"></span></span><span class="txt"><h4>Laundry bundle</h4><p>Softer, fresher wash</p></span></a><a class="glass cat rv rv-d3" href="#combos"><span class="ph"><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span></span><span class="txt"><h4>Hard water bundle</h4><p>Melt away limescale</p></span></a></div>
+    <div class="cats">
+      {% assign category_products = 'kitchen-cleaner-foaming,toilet-cleaner,laundry-detergent,tap-cleaner-limescale-remover' | split: ',' %}
+      {% assign category_names = 'Kitchen bundle,Bathroom bundle,Laundry bundle,Hard water bundle' | split: ',' %}
+      {% assign category_notes = 'Grease, dishes & more,Deep clean & disinfect,Softer, fresher wash,Melt away limescale' | split: ',' %}
+      {% assign category_fallbacks = 'p-kitchen,p-toilet,p-laundry,p-tap' | split: ',' %}
+      {% for handle in category_products %}
+        {% assign product = all_products[handle] %}
+        {% if product != blank %}
+          <a class="glass cat rv{% unless forloop.first %} rv-d{{ forloop.index0 | at_most: 3 }}{% endunless %}" href="#combos">
+            <span class="ph">
+              {% if product.featured_image %}
+                <img class="shopify-product-photo" src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" loading="lazy">
+              {% else %}
+                <span class="pimg {{ category_fallbacks[forloop.index0] }} shopify-product-art" role="img" aria-label="{{ product.title | escape }}"></span>
+              {% endif %}
+            </span>
+            <span class="txt"><h4>{{ category_names[forloop.index0] }}</h4><p>{{ category_notes[forloop.index0] }}</p></span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div></div>
   </div>
 </section>
 
@@ -1310,10 +1648,36 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
       <span class="kicker">Join the Purelane Club</span>
       <h2 class="d2" style="margin-top:12px">Get ₹100 off your first bundle</h2>
       <p class="lede" style="margin:0 auto">Plus first access to new launches and restocks.</p>
-      <form onsubmit="return false">
-        <input type="email" placeholder="your@email.com" aria-label="Email address" required>
-        <button class="btn btn-primary" type="submit">Get my ₹100 off</button>
-      </form>
+      {% form 'customer', class: 'signup-form' %}
+  <input
+    type="email"
+    name="contact[email]"
+    placeholder="your@email.com"
+    aria-label="Email address"
+    autocomplete="email"
+    required
+  >
+
+  <input
+    type="hidden"
+    name="contact[tags]"
+    value="newsletter"
+  >
+
+  <button class="btn btn-primary" type="submit">
+    Get my ₹100 off
+  </button>
+
+  {% if form.posted_successfully? %}
+    <p class="signup-success">You're in! Check your inbox for your welcome offer.</p>
+  {% endif %}
+
+  {% if form.errors %}
+    <p class="signup-error">
+      {{ form.errors | default_errors }}
+    </p>
+  {% endif %}
+{% endform %}
     </div>
   </div>
 </section>
@@ -1347,7 +1711,7 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
         <a href="#how">How it works</a>
         <a href="#ingredients">Sustainability</a>
         <a href="#proof">FAQs</a>
-        <a href="#voices">Reviews</a>
+        <a href="#reviews">Reviews</a>
       </div>
       <div class="fcol">
         <h5>Get in touch</h5>
@@ -1522,60 +1886,199 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
 
 <script>
 (function () {
-  var buttons = document.querySelectorAll('.card .btn-sm');
+  var buttons = document.querySelectorAll('.add-to-cart');
+  var cartButton = document.querySelector('.navtools .ico[aria-label^="Cart"]');
+  var searchButton = document.querySelector('.navtools button[aria-label="Search"]');
+  var accountButton = document.querySelector('.navtools button[aria-label="Account"]');
+
+var cartDot = document.querySelector('.navtools .dot');
+
+  function syncCartCount() {
+    return fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
+      .then(function (response) { return response.json(); })
+      .then(function (cart) {
+        if (cartDot) cartDot.textContent = cart.item_count;
+        if (cartButton) cartButton.setAttribute('aria-label', 'Cart, ' + cart.item_count + ' items');
+        return cart;
+      })
+      .catch(function () {});
+  }
 
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
-      var productTitle = button.closest('.card').querySelector('h4').textContent.trim();
+      var variantId = button.getAttribute('data-variant-id');
+      if (!variantId) return;
 
-      fetch('/products.json?limit=250')
-        .then(function (response) {
-          return response.json();
-        })
-        .then(function (data) {
-          var product = data.products.find(function (p) {
-            return p.title.toLowerCase() === productTitle.toLowerCase();
-          });
+      var original = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Adding...';
 
-          if (!product) {
-            alert('Product not found in Shopify: ' + productTitle);
-            return;
-          }
-
-          var variant = product.variants.find(function (v) {
-            return v.available;
-          });
-
-          if (!variant) {
-            alert('Product is unavailable.');
-            return;
-          }
-
-          return fetch('/cart/add.js', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              items: [
-                {
-                  id: variant.id,
-                  quantity: 1
-                }
-              ]
-            })
-          });
-        })
-        .then(function (response) {
-          if (response && response.ok) {
-            window.location.href = '/cart';
-          }
-        })
-        .catch(function (error) {
-          console.error('Add to cart failed:', error);
-        });
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] })
+      })
+      .then(function (response) {
+        if (!response.ok) return response.json().then(function (err) { throw err; });
+        return response.json();
+      })
+      .then(function () {
+        button.textContent = 'Added';
+        return syncCartCount();
+      })
+      .then(function () {
+        setTimeout(function () { window.location.href = '/cart'; }, 250);
+      })
+      .catch(function (error) {
+        console.error('Add to cart failed:', error);
+        button.disabled = false;
+        button.textContent = original;
+        alert('Could not add this product to cart. Please try again.');
+      });
     });
   });
+
+
+if (cartButton) {
+  cartButton.addEventListener('click', function () {
+    window.location.href = '/cart';
+  });
+}
+if (searchButton) {
+  searchButton.addEventListener('click', function () {
+    window.location.href = '/search';
+  });
+}
+
+if (accountButton) {
+  accountButton.addEventListener('click', function () {
+    window.location.href = '/account';
+  });
+}
+
+  syncCartCount();
+
+  document.querySelectorAll('.bundle-btn').forEach(function (button) {
+  button.addEventListener('click', async function (event) {
+    event.preventDefault();
+
+    const handles = button.dataset.products
+      .split(',')
+      .map(function (handle) {
+        return handle.trim();
+      })
+      .filter(Boolean);
+
+    try {
+      const items = [];
+
+      for (const handle of handles) {
+        const response = await fetch('/products/' + handle + '.js');
+
+        if (!response.ok) {
+          throw new Error('Product not found: ' + handle);
+        }
+
+        const product = await response.json();
+
+        if (product.variants && product.variants.length > 0) {
+          const variant = product.variants.find(function (v) {
+            return v.available;
+          }) || product.variants[0];
+
+          items.push({
+            id: variant.id,
+            quantity: 1
+          });
+        }
+      }
+
+      if (!items.length) {
+        throw new Error('No products found');
+      }
+
+      const cartResponse = await fetch('/cart/add.js', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json'
+  },
+  body: JSON.stringify({
+    items: items
+  })
+});
+
+if (!cartResponse.ok) {
+  throw new Error('Failed to add bundle to cart');
+}
+
+const discountCode = button.dataset.discount || '';
+window.location.href = '/discount/' + encodeURIComponent(discountCode) + '?redirect=/cart';
+
+    } catch (error) {
+      console.error('Bundle error:', error);
+      alert('Unable to add this bundle. Please try again.');
+    }
+  });
+});
+var menuButton = document.getElementById('menuButton');
+var mobileMenu = document.getElementById('mobileMenu');
+var mobileMenuClose = document.getElementById('mobileMenuClose');
+var mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+
+function openMobileMenu() {
+  if (!mobileMenu) return;
+
+  mobileMenu.classList.add('on');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+
+  if (menuButton) {
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-label', 'Close menu');
+  }
+
+  document.body.classList.add('menu-open');
+}
+
+function closeMobileMenu() {
+  if (!mobileMenu) return;
+  if (menuButton) {
+  menuButton.focus();
+}
+
+  mobileMenu.classList.remove('on');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+
+  if (menuButton) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open menu');
+  }
+
+  document.body.classList.remove('menu-open');
+}
+
+if (menuButton) {
+  menuButton.addEventListener('click', function () {
+    if (mobileMenu && mobileMenu.classList.contains('on')) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+}
+
+if (mobileMenuClose) {
+  mobileMenuClose.addEventListener('click', closeMobileMenu);
+}
+
+if (mobileMenuBackdrop) {
+  mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+}
+
+document.querySelectorAll('.mobile-menu-links a').forEach(function (link) {
+  link.addEventListener('click', closeMobileMenu);
+});
+
 })();
 </script>
 
